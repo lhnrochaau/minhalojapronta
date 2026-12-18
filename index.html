@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08090c">
+<title>Loja Pronta | Sua primeira loja Shopify que vende, pronta em 3 dias</title>
+<meta name="description" content="Henrique Rocha e equipe montam sua primeira loja Shopify. Confira a oferta de AUD 97 em pagamento único.">
+<!-- Pré-carregar só o que aparece na primeira dobra -->
+<link rel="preload" as="image" href="assets/hero-dashboard.webp" fetchpriority="high">
+<style>
+/* ============ TOKENS (troque aqui e a página inteira muda) ============ */
+:root{
+  --bg:#000; --bg-2:#08090c; --card:#111; --line:#333846;
+  --ink:#fff; --ink-2:#c2c8d4; --ink-3:#aaa;
+  --accent:#a6d96a; --accent-2:#2f9e6e; --accent-glow:#3fbf7f;
+  --font:Manrope,system-ui,sans-serif;
+  --page-title-size:clamp(26px,3.2vw,46px);
+  --eyebrow-size:12px;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box}
+html{color-scheme:dark;background:var(--bg-2);overscroll-behavior-y:none}
+html,body{margin:0;min-height:100%;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--font)}
+img{max-width:100%;height:auto}
+
+/* ============ TIPOGRAFIA: 2 pesos, títulos finos ============ */
+.eyebrow{margin:0 0 24px;color:#dedede;font:300 var(--eyebrow-size)/1.5 var(--font);letter-spacing:.32em;text-transform:uppercase;text-indent:.32em}
+h1,h2{font-weight:300;letter-spacing:-.045em;line-height:1.15;text-wrap:balance;margin:0}
+h1,.section h2{font-size:var(--page-title-size)}
+h2 span,h1 span{color:var(--accent)}
+p{text-wrap:pretty}
+
+/* ============ HERO ============ */
+.hero{position:relative;isolation:isolate;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:24px;padding:40px clamp(20px,5vw,72px) 56px;overflow:hidden;
+  background:radial-gradient(ellipse 80% 70% at 15% 100%,#0ab887 0%,transparent 60%),radial-gradient(ellipse 60% 60% at 70% 40%,#074a37 0%,transparent 70%),#000}
+.hero-copy{position:relative;z-index:3;text-align:center;max-width:560px;justify-self:center}
+.hero-logo{display:block;width:clamp(180px,22vw,320px);margin:0 auto 20px}
+.hero h1{margin:8px 0 0}
+.hero-summary{max-width:46ch;margin:14px auto 28px;font:400 clamp(16px,1.35vw,19px)/1.45 var(--font);color:#f7fcf2}
+.hero-visual{position:relative;z-index:2;align-self:end}
+.hero-visual img{display:block;width:100%;mask-image:linear-gradient(to bottom,#000 78%,transparent 100%)}
+.hero-details{display:flex;justify-content:center;gap:18px;margin-top:22px;font-size:13px;font-weight:300;color:#eee}
+.hero-details strong{font-weight:700}
+.hero-details span+span{border-left:1px solid #8a8a8a;padding-left:18px}
+/* grade que acende sob o mouse */
+.hero-grid{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;color:var(--accent-2);mask-image:radial-gradient(ellipse at center,#000 35%,transparent 85%)}
+.hero-grid rect{fill:currentColor;fill-opacity:0;stroke:currentColor;stroke-opacity:.05;transition:fill-opacity 1s ease-out}
+.hero-grid rect.is-active{fill-opacity:.12;transition-duration:0s}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding:24px 0 48px}
+  .hero-visual{order:-1;align-self:start}
+  .hero-copy{padding:0 24px}
+  .hero-logo{width:44%}
+}
+
+/* ============ BOTÃO "FLOW" (a assinatura do site) ============ */
+.flow-button{position:relative;display:inline-flex;align-items:center;gap:4px;overflow:hidden;border-radius:100px;border:1.5px solid #ffffff66;background:#fff;color:#111;padding:14px 42px;font:700 14px/1.5 var(--font);cursor:pointer;text-decoration:none;transition:all .6s var(--ease-out)}
+.flow-button.is-ghost{background:transparent;color:#fff}
+.flow-button svg{position:absolute;width:16px;height:16px;z-index:9;fill:none;stroke:currentColor;stroke-width:1.5;transition:all .8s cubic-bezier(.34,1.56,.64,1)}
+.flow-button .flow-left{left:-25%}.flow-button .flow-right{right:16px}
+.flow-label{position:relative;z-index:1;transform:translateX(-12px);transition:transform .8s ease-out}
+.flow-circle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:var(--accent);opacity:0;transition:all .8s cubic-bezier(.19,1,.22,1)}
+.flow-button:hover{border-color:transparent;border-radius:12px;color:#072019}
+.flow-button:hover .flow-left{left:16px}.flow-button:hover .flow-right{right:-25%}
+.flow-button:hover .flow-label{transform:translateX(12px)}
+.flow-button:hover .flow-circle{width:360px;height:360px;opacity:1}
+.flow-button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* ============ SEÇÕES ============ */
+.section{position:relative;background:var(--bg);padding:clamp(20px,2.6vw,34px) 24px}
+.section-inner{max-width:1060px;margin:0 auto}
+.section-head{text-align:center;max-width:720px;margin:0 auto clamp(16px,2.5vw,32px)}
+.section-head p{color:var(--ink-3);font-size:16px;line-height:1.7;font-weight:300;margin:16px 0 0}
+
+/* Pilares (versão leve do carrossel WebGL "warp": cards com degradê e número grande) */
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pillar{position:relative;overflow:hidden;min-height:210px;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;
+  background:radial-gradient(ellipse at 50% 110%,#86d342 0%,transparent 60%),linear-gradient(160deg,#038e67,#01040f 70%);
+  transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.pillar.is-visible{opacity:1;transform:none}
+.pillar:nth-child(2){transition-delay:.12s}.pillar:nth-child(3){transition-delay:.24s}
+.pillar h3{margin:0;font-size:15px;font-weight:400;line-height:1.35;white-space:pre-line}
+.pillar .num{font-size:clamp(64px,8vw,104px);font-weight:300;letter-spacing:-.06em;line-height:1;background:linear-gradient(#b1e286,#f1faea);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center}
+.pillar footer{font-size:13px;color:#eaf7de}
+@media(max-width:820px){.pillars{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-24px;padding-inline:24px;scrollbar-width:none}.pillar{flex:0 0 78%;scroll-snap-align:center}}
+
+/* Programação em linha do tempo */
+.timeline{position:relative;max-width:750px;margin:auto;padding:0;list-style:none}
+.timeline::before{content:"";position:absolute;left:132px;top:22px;bottom:30px;width:1px;background:linear-gradient(#afe283,#16765b)}
+.timeline li{display:grid;grid-template-columns:104px 1fr;gap:56px;position:relative;align-items:start;margin-bottom:12px}
+.timeline li:last-child{margin-bottom:0}
+.timeline li::before{content:"";position:absolute;left:128px;top:20px;width:9px;height:9px;border-radius:50%;background:#c3e9a2;box-shadow:0 0 14px var(--accent-glow)}
+.timeline-label{padding-top:15px;color:#ddf2ca;font-size:13px;text-align:right}
+.timeline-card{padding:18px 22px;border-radius:15px;background:linear-gradient(135deg,#112c24,#0b0c10 76%)}
+.timeline h3{margin:0;font-size:20px;font-weight:600;letter-spacing:-.025em}
+.timeline-card p{margin:7px 0 0;color:var(--ink-2);font-size:14px;line-height:1.6}
+@media(max-width:600px){.timeline::before{left:6px}.timeline li{grid-template-columns:1fr;gap:6px;padding-left:28px}.timeline li::before{left:2px}.timeline-label{text-align:left;padding-top:0}}
+
+/* Quem conduz */
+.speakers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0}
+.speaker{background:#0d0e12;border-radius:16px;padding:12px 12px 20px}
+.speaker img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:center 25%;border-radius:10px}
+.speaker h3{margin:14px 4px 8px;font-size:18px;font-weight:400;letter-spacing:-.02em}
+.speaker p{margin:0 4px;color:var(--ink-2);font-size:13.5px;line-height:1.6}
+@media(max-width:820px){.speakers{grid-template-columns:1fr}}
+
+/* Ingressos com arte de bilhete (recorte em CSS, sem imagem) */
+.tickets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,28px);max-width:1060px;margin:auto}
+.ticket{display:flex;flex-direction:column;padding:clamp(14px,2.3vw,26px);border-radius:24px;background:var(--card)}
+.ticket-art{--shine:#99da61;--flare:#06e5a6;--shade:#054231;--base:#031611;position:relative;display:grid;grid-template-columns:76% 24%;isolation:isolate;aspect-ratio:741/425;border-radius:clamp(10px,2.1vw,18px);overflow:hidden;
+  background:radial-gradient(ellipse at 108% 90%,var(--shine),transparent 53%),radial-gradient(ellipse at -12% 108%,var(--flare),transparent 60%),linear-gradient(152deg,var(--shade),var(--base) 37%,var(--shade) 73%,var(--base));
+  -webkit-mask-image:radial-gradient(circle at 76% 0,transparent 4.65%,#000 4.95%),radial-gradient(circle at 76% 100%,transparent 4.65%,#000 4.95%);-webkit-mask-composite:source-in;
+  mask-image:radial-gradient(circle at 76% 0,transparent 4.65%,#000 4.95%),radial-gradient(circle at 76% 100%,transparent 4.65%,#000 4.95%);mask-composite:intersect}
+.ticket--basic .ticket-art{--shine:#9e9e9e;--flare:#565656;--shade:#272727;--base:#0a0a0a}
+.ticket-art::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.14;background:radial-gradient(circle,#fff8 .6px,transparent .95px) 0 0/3px 3px,repeating-linear-gradient(126deg,transparent 0 12px,#fff4 20px,transparent 35px 48px)}
+.ticket-face{display:flex;flex-direction:column;justify-content:space-between;padding:10%}
+.ticket-face .eyebrow{margin:0;font-size:10px}
+.ticket-face h3{margin:0;font-size:var(--page-title-size);font-weight:800;line-height:1;letter-spacing:-.06em;text-transform:uppercase}
+.ticket-face small{font-size:12px;color:#eef9e5}
+.ticket-stub{display:grid;place-items:center;margin:15% 0;border-left:1px dashed currentColor}
+.ticket-stub span{writing-mode:vertical-rl;font-size:clamp(19px,3.2vw,36px);font-weight:300;letter-spacing:-.055em}
+.ticket-info{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:22px 4px 4px}
+.ticket-price{margin:0;font-size:clamp(30px,4vw,44px);font-weight:700;letter-spacing:-.05em}
+.ticket-price del{color:#bdbdbd;font-size:15px;font-weight:500;letter-spacing:0;display:block}
+.ticket-benefits{flex:1;margin:16px 0 24px;padding-left:18px;color:var(--ink-2);font-size:14px;line-height:1.6}
+.ticket .flow-button{align-self:stretch;justify-content:center;background:var(--accent);color:#072019;text-align:center;padding-inline:18px}
+@media(max-width:700px){.tickets{display:flex;gap:12px;margin-inline:-24px;padding-inline:36px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:36px;scrollbar-width:none}.ticket{flex:0 0 100%;scroll-snap-align:center}}
+
+/* Local + FAQ em duas colunas, FAQ com <details> nativo */
+.logistics{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:end}
+.logistics address{font-style:normal;color:var(--ink-2);line-height:1.7;font-size:15px}
+.logistics a{color:var(--accent)}
+.faq{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(28px,6vw,86px);margin-top:clamp(55px,9vw,112px)}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{position:relative;list-style:none;cursor:pointer;padding:17px 32px 17px 0;font-size:15px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:13px;color:#d5f0bd;font-size:20px}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0 20px 18px 0;color:var(--ink-2);font-size:14px;line-height:1.65}
+@media(max-width:700px){.faq{grid-template-columns:1fr}}
+
+/* Rodapé */
+.footer{background:var(--bg-2);color:#dedede;padding:16px 24px 24px}
+.footer-grid{max-width:1060px;margin:auto;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:36px}
+.footer nav{display:flex;flex-direction:column;gap:10px}
+.footer h2{font-size:15px;font-weight:600;margin:0 0 5px;letter-spacing:0}
+.footer a{color:var(--ink-2);font-size:14px;text-decoration:none}
+.footer-bottom{max-width:1060px;margin:32px auto 0;padding-top:20px;border-top:1px solid #1c1f27;font-size:13px;color:#8a8f9a}
+@media(max-width:700px){.footer-grid{grid-template-columns:1fr}}
+
+
+.hero{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);min-height:0;padding:24px max(24px,calc((100vw - 1100px)/2)) 8px;gap:0;
+  background:radial-gradient(ellipse at 3% 90%,#008060 0%,#004c3f 38%,transparent 72%),radial-gradient(ellipse at 72% 74%,#0b3b2f,transparent 60%),#020806}
+.hero-copy{justify-self:center;align-self:end;text-align:center;max-width:430px;padding:18px 0 8px}
+.hero-copy .eyebrow{margin-bottom:30px}
+.hero h1{font-size:clamp(27px,3.2vw,46px);line-height:1.12}
+.hero h1 span{color:inherit}
+.hero-summary{margin:15px auto 25px;max-width:43ch;color:#f7fcf2}
+.hero-visual{align-self:stretch;display:grid;align-items:end;position:relative;isolation:isolate}
+.hero-visual::before{content:"";position:absolute;z-index:-1;inset:4% 7% 22%;border-radius:50%;background:radial-gradient(ellipse,#104a3a 52%,#90d752 65%,transparent 72%)}
+.hero-visual img{display:block;width:100%;height:clamp(450px,70dvh,660px);object-fit:contain;object-position:center;mask-image:radial-gradient(ellipse 48% 48% at 50% 46%,#000 66%,transparent 100%)}
+.hero-price{margin:17px 0 0;font-size:14px;font-weight:700}
+.hero-price small{font-size:12px;color:var(--ink-2);font-weight:400;margin-left:8px}
+.section-head p{color:var(--ink-2)}
+.pillars .pillar{gap:16px;padding:26px;opacity:1}
+.pillar h3{font-size:21px;font-weight:700}
+.pillar p,.speaker p,.ticket-info p:not(.ticket-price){color:var(--ink-2);line-height:1.6}
+.pillar p{margin:0}
+.proof{max-width:750px;margin:auto;padding:clamp(16px,2.2vw,24px);border:1px solid var(--line);background:linear-gradient(130deg,#0d352a,#08090c 72%);border-radius:24px}
+.proof h2{margin:0}
+.proof p{margin:10px 0 0}
+.proof img{float:left;width:clamp(90px,23%,156px);height:auto;margin:0 22px 0 0}
+.proof{display:flow-root}
+.offer{background:radial-gradient(ellipse at center,#0b523e,#000 70%)}
+.tickets{display:block;max-width:540px;margin:0 auto;overflow:visible;padding:0}
+.ticket-info p:not(.ticket-price){margin:10px 0 18px}
+.ticket-face h3{font-size:clamp(26px,5vw,46px)}
+.ticket-price small{font-size:14px;color:var(--ink-2);font-weight:400;letter-spacing:0;display:block}
+.faq{margin-top:0}
+.footer-grid{grid-template-columns:1.3fr 1fr}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;min-height:0;padding:39px 0 12px;align-content:start}
+  .hero-visual{order:-1;width:min(100%,540px);justify-self:center}
+  .hero-visual img{height:clamp(230px,66vw,320px);object-position:center;mask-image:radial-gradient(ellipse 34% 47% at 50% 46%,#000 69%,transparent 100%)}
+  .hero-visual::before{inset:0 10% 2%}
+  .hero-copy{padding:0 22px;max-width:520px;margin-top:-8px}
+  .hero-copy .eyebrow{position:absolute;top:0;left:0;right:0;margin:0}
+  .hero-copy{position:static}
+  .hero-copy .eyebrow{top:18px;z-index:3}
+  .hero-summary{font-size:15px;margin:12px auto 16px}
+  .hero-price{margin-top:12px}
+  .hero-price small{display:block;margin:3px 0 0}
+  .pillars .pillar{min-height:210px}
+}
+@media(max-width:700px){.footer-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+@font-face{font-family:Manrope;src:url("assets/manrope-light.ttf") format("truetype");font-weight:300 500;font-display:swap}
+@font-face{font-family:Manrope;src:url("assets/manrope-bold.ttf") format("truetype");font-weight:600 900;font-display:swap}
+#warp-root{width:100%;margin:0 auto}
+.warp-stage{height:clamp(420px,36vw,510px)}
+#warp-root:has(canvas)+.pillars{display:none}
+#inclui .section-inner{max-width:none}
+#inclui{padding-inline:0}
+#inclui .section-head,#inclui .pillars{margin-inline:auto;padding-inline:24px}
+#inclui .section-head{margin-bottom:clamp(12px,2vw,24px)}
+#inclui .pillars{max-width:1060px}
+.footer-grid{grid-template-columns:1.1fr 1fr 1fr}
+.footer-note{margin:0;color:var(--ink-2);font-size:13px}
+@media(max-width:900px){
+  .warp-stage{height:370px}
+  /* A altura mínima inline do carrossel não deve invadir a seção seguinte. */
+  .warp-stage > [role="region"]{min-height:0!important}
+}
+@media(max-width:940px){.meg-video-bubble{position:relative!important;left:auto!important;bottom:auto!important;margin:40px auto 12px}}
+@media(max-width:700px){.footer-grid{grid-template-columns:1fr}}
+.meg-video-bubble{position:fixed;z-index:10;left:max(14px,env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));display:grid;place-items:center;width:clamp(70px,13vw,98px);aspect-ratio:1;border-radius:50%;text-decoration:none;background:#061712;box-shadow:0 0 0 2px #c6eaa6,0 6px 26px #07513cb8;color:#fff;transition:transform .2s}
+@media(max-width:540px){body:has(#meg-pixel-choice:not([hidden])) .meg-video-bubble{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + var(--meg-consent-height,9rem) + 10px)}}
+.meg-video-bubble:hover{transform:scale(1.06)}
+.meg-video-bubble video{position:absolute;width:100%;height:100%;object-fit:cover;border-radius:inherit;pointer-events:none}
+.meg-video-bubble-icon{z-index:1;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#000a;pointer-events:none}
+.meg-video-bubble svg{width:15px;height:15px;margin-left:2px;fill:currentColor}
+.meg-video-bubble-label{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);padding:4px 10px;border-radius:100px;background:#081b16;color:#fff;font:600 12px/1.4 Manrope,sans-serif;white-space:nowrap}
+.meg-video-dialog{inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#05060c;color:#fff;font-family:Manrope,sans-serif}
+html:has(.meg-video-dialog[open]){overflow:hidden}
+.meg-video-dialog::backdrop{background:#000}
+.meg-video-dialog[open]{display:grid;grid-template:100% / min(100%,56.25dvh);justify-content:center;background:#000}
+.meg-video-dialog-header,.meg-video-stage{grid-area:1/1;min-width:0}
+.meg-video-dialog-header{z-index:1;align-self:start;justify-self:end;padding:calc(8px + env(safe-area-inset-top)) 12px 0 0;pointer-events:none}
+.meg-video-dialog-header button{pointer-events:auto;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#0009;color:#fff;cursor:pointer}
+.meg-video-dialog-header button:hover{background:#164d3d}
+.meg-video-dialog-header svg{width:17px;height:17px;fill:currentColor}
+.meg-video-stage{display:grid;place-items:center;min-height:0;overflow:hidden;background:#000;touch-action:pan-x}
+.meg-video-stage{position:relative}
+.meg-video-resume{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:64px;height:64px;padding:0;border:0;border-radius:50%;background:#081b16ce;color:#fff;cursor:pointer}
+.meg-video-resume[hidden]{display:none}
+.meg-video-resume svg{width:25px;height:25px;margin-left:3px;fill:currentColor}
+.meg-video-stage video{display:block;width:100%;height:100%;object-fit:contain;cursor:pointer}
+@media(max-width:700px){.meg-video-dialog[open]{grid-template-columns:minmax(0,1fr)}}
+.meg-video-bubble:focus-visible,.meg-video-dialog :focus-visible{outline:2px solid #cdedb1;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.meg-video-bubble{transition:none}}
+
+[hidden]{display:none!important}
+.comparison-grid,.briefing-grid{display:grid;gap:16px}
+
+.comparison-grid,.briefing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.result-card,.bonus-card,.briefing{margin:0;padding:clamp(18px,3vw,32px);border:1px solid #294b41;border-radius:18px;background:linear-gradient(150deg,#111820,#0a0d13)}
+.result-card strong{display:block;margin:12px 0;font-size:clamp(21px,2.5vw,32px);line-height:1.15;color:var(--accent)}
+.result-card p,.result-card span,.section-note,.briefing p,.bonus-card p{color:var(--ink-2)}
+.section-note{margin:14px 0 0;font-size:13px}
+.store-demo{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:3/4;margin-bottom:18px;background:#e9eaf0}
+.store-demo img{display:block;position:absolute;top:0;left:0;width:200%;height:auto;max-width:none}
+.store-demo.ready img{left:-100%}
+.bonus-card{text-align:center;padding-block:clamp(14px,2vw,20px);margin-inline:auto}
+.bonus-card .eyebrow{margin:0 0 7px}.bonus-card h2 span{color:var(--accent)}
+.briefing{max-width:780px;margin:auto}.briefing label{display:grid;gap:6px;margin:10px 0;font-size:14px}.briefing input,.briefing textarea{width:100%;font:inherit;color:#fff;background:#080c13;border:1px solid #457064;border-radius:8px;padding:10px}.briefing .flow-button{margin-top:14px;cursor:pointer}
+.timeline-card a{display:inline-block;margin-top:10px;color:var(--accent)}
+.ticket-price del{font-size:clamp(23px,4vw,34px);color:#d4dfca;text-decoration:line-through 3px #ff6262}
+.ticket-info .offer-hook{margin:0 0 6px;font-weight:700;color:#fff}
+.offer-breakdown{width:100%;margin:12px 0 18px;font-size:14px}
+.offer-breakdown div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid #ffffff26}
+.offer-breakdown dt{color:var(--ink-2)}
+.offer-breakdown dd{margin:0;font-weight:700;white-space:nowrap}
+.offer-breakdown .offer-total{border:0;padding-top:11px}
+.offer-total dt,.offer-total dd{color:#fff;font-weight:700}
+.signup-step{margin-bottom:16px}
+.screenshots-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.screenshots-grid figure{margin:0;padding:12px;border:1px solid #294b41;border-radius:16px;background:#10201b}
+.screenshots-grid img{display:block;width:100%;height:auto;max-height:480px;object-fit:contain;object-position:top;border-radius:8px}
+.screenshots-grid figcaption{padding:10px 2px 2px;color:var(--ink-2);font-size:14px}
+@media(max-width:640px){.screenshots-grid{grid-template-columns:1fr}}
+.coupon{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.coupon code,.coupon button{padding:8px 10px;border:1px solid #85aa64;border-radius:6px;background:#14382e;color:#fff;font-size:13px}.coupon button{cursor:pointer}
+@media(max-width:640px){.comparison-grid,.briefing-grid{grid-template-columns:1fr}.briefing .flow-button{padding-inline:20px}}
+
+/* ===== Revisão 14/12/2026: hero de vendas, história, resultados, antes e depois, oferta ===== */
+.hero-visual.sales{align-self:center;display:block;position:relative;width:min(100%,520px);justify-self:center;padding:10px 0 80px}
+.sales .stage{position:relative}
+.hero-visual.sales::before{content:"";position:absolute;z-index:-1;inset:6% -4% 0;border-radius:50%;background:radial-gradient(ellipse,#1de0a9aa,transparent 68%);filter:blur(8px)}
+.sales .dash{margin:0;width:68%;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 30px 70px #000c,0 0 0 1px #ffffff22;transform:rotate(-2deg)}
+.sales .dash img{display:block;width:100%;height:auto;mask-image:none}
+.sales .dash-zoom{position:absolute;left:-2%;top:41%;margin:0;padding:10px 14px;border-radius:14px;background:#fff;color:#111;box-shadow:0 18px 40px #000b;font-size:clamp(20px,2.4vw,30px);font-weight:700;letter-spacing:-.03em;line-height:1.1;transform:rotate(-2deg)}
+.sales .dash-zoom small{display:block;font-size:12px;font-weight:600;color:#555;letter-spacing:0}
+.sales .dash-zoom em{font-style:normal;font-size:13px;color:#16a34a;font-weight:700}
+.notifs{position:absolute;right:0;top:61%;width:70%;margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.notifs li{opacity:0;transform:translateY(-14px) scale(.96);animation:notif 9s var(--ease-out) infinite}
+.notifs li:nth-child(2){animation-delay:.9s}.notifs li:nth-child(3){animation-delay:1.8s}.notifs li:nth-child(4){animation-delay:2.7s}
+.notifs img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 14px 30px #000b;mask-image:none}
+@keyframes notif{0%{opacity:0;transform:translateY(-14px) scale(.96)}6%,82%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(-6px)}}
+.hero-hook{display:grid;justify-items:center;gap:4px;margin:18px auto 0;padding:14px 18px;max-width:360px;border:1px solid #ffffff33;border-radius:16px;background:#ffffff0d}
+.hero-hook .old{font-size:14px;color:var(--ink-2)}
+.hero-hook del{color:#d4dfca;text-decoration:line-through 2px #ff4d4d;font-weight:700}
+.hero-hook .new{font-size:clamp(34px,4vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.hero-hook .tag{display:inline-block;margin-top:4px;padding:5px 12px;border-radius:100px;background:#ff4d4d;color:#fff;font-size:12px;font-weight:700;letter-spacing:.02em}
+.hero-hook .coupon-line{font-size:13px;color:#f7fcf2}
+.hero-hook code{font:700 13px/1 var(--font);padding:3px 7px;border:1px dashed #cdedb1;border-radius:6px;color:#fff}
+
+.story{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:1060px;margin:auto;padding:clamp(16px,3vw,32px);border:1px solid #294b41;border-radius:28px;background:linear-gradient(140deg,#0d352a,#08090c 70%)}
+.story-photo{position:relative;margin:0}
+.story-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 22%;border-radius:20px}
+.story-photo .chip{position:absolute;padding:8px 14px;border-radius:100px;background:#fff;color:#0a3025;font-size:13px;font-weight:700;box-shadow:0 10px 24px #0008;white-space:nowrap;animation:float 5s ease-in-out infinite}
+.story-photo .chip:nth-of-type(1){top:7%;left:-4%}
+.story-photo .chip:nth-of-type(2){top:46%;right:-5%;animation-delay:1.2s}
+.story-photo .chip:nth-of-type(3){bottom:7%;left:4%;animation-delay:2.4s}
+@keyframes float{50%{transform:translateY(-8px)}}
+.story-text .eyebrow{text-indent:0;margin-bottom:14px}
+.story-text h2{font-size:var(--page-title-size)}
+.story-text p{color:var(--ink-2);font-size:16px;line-height:1.7;margin:14px 0 0}
+.story-text p strong{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.stats li{padding:14px 10px;border-radius:14px;background:#0c2820;border:1px solid #215244;text-align:center}
+.stats b{display:block;font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.04em;line-height:1;background:linear-gradient(#f1faea,#b1e286);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{display:block;margin-top:6px;font-size:12px;color:var(--ink-2);line-height:1.35}
+
+.results-feature{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.shot{display:block;margin:0;border-radius:16px;overflow:hidden;background:#fff;border:1px solid #294b41;box-shadow:0 12px 30px #0007}
+.shot img{display:block;width:100%;height:auto}
+.results-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.shot{position:relative}
+.lens{position:absolute;right:10px;bottom:10px;z-index:1;padding:8px 14px;border-radius:14px;background:#fff;color:#111;font-size:clamp(22px,2.6vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.05;box-shadow:0 10px 28px #0009;border:2px solid #9ddb67}
+.lens small{display:block;font-size:11px;font-weight:700;color:#555;letter-spacing:.02em}
+.results-strip .shot{align-self:start}
+.notif-wall{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px;align-items:start;margin-bottom:14px}
+.notif-wall .shot{background:#111}
+.notif-col{display:grid;gap:14px}
+.community{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.community .shot{background:#e9e3da}
+.results-title{margin:26px 0 12px;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:#ddf2ca;font-weight:600;text-align:center}
+.swipe-hint{display:none}
+
+.ba{position:relative;max-width:560px;margin:0 auto;aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:#e9eaf0;box-shadow:0 20px 50px #000a;touch-action:pan-y;user-select:none;--pos:50%}
+.ba-layer{position:absolute;inset:0;overflow:hidden}
+.ba-layer img{position:absolute;top:0;height:100%;width:200%;max-width:none;object-fit:cover}
+.ba-before img{left:0}
+.ba-after img{left:-100%}
+.ba-after{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none;box-shadow:0 0 12px #0008}
+.ba-handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:#0a3025;font-size:22px;font-weight:700;box-shadow:0 6px 20px #0009}
+.ba-label{position:absolute;top:14px;padding:6px 12px;border-radius:100px;font-size:12px;font-weight:700;pointer-events:none}
+.ba-label.l{left:14px;background:#9ddb67;color:#fff}
+.ba-label.r{right:14px;background:#111c;color:#fff}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.ba-legend{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;margin:16px auto 0}
+.ba-legend div{padding:14px;border-radius:14px;background:#10201b;border:1px solid #294b41}
+.ba-legend h3{margin:0 0 4px;font-size:15px}
+.ba-legend p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
+
+.offer-breakdown .offer-total dd del{color:#d4dfca;text-decoration:line-through 3px #ff4d4d}
+.offer-now{width:100%;margin:6px 0 0;font-size:18px;line-height:1.4;color:#fff}
+.offer-now strong{font-size:28px;letter-spacing:-.03em}
+.offer-flash{width:100%;margin:16px 0 14px;padding:16px;border-radius:16px;border:1.5px solid #ff4d4d;background:linear-gradient(135deg,#2a0b10,#0b0d14 70%);text-align:center}
+.offer-flash .flash-tag{display:inline-block;padding:5px 12px;border-radius:100px;background:#ff4d4d;color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em}
+.offer-flash .flash-old{margin:10px 0 0;font-size:15px;color:var(--ink-2)}
+.offer-flash .flash-old del{text-decoration:line-through 2px #ff4d4d;color:#d4dfca;font-weight:700}
+.offer-flash .ticket-price{margin:2px 0 0;font-size:clamp(46px,9vw,64px);font-weight:800;line-height:1}
+.offer-flash .coupon{justify-content:center;margin:10px 0 0}
+
+@media(max-width:820px){
+  .hero-visual.sales{order:-1;width:min(100% - 32px,440px);padding:44px 0 84px}
+  .hero-visual.sales::before{inset:10% 0 0}
+  .sales .dash{width:66%}
+  .notifs{width:76%;top:60%;gap:6px}
+  .notifs img{border-radius:12px}
+  .hero-hook{margin-top:16px}
+  .story{grid-template-columns:1fr;padding:14px 14px 22px}
+  .story-photo img{aspect-ratio:1/1.05}
+  .story-photo .chip{font-size:12px;padding:7px 12px}
+  .story-photo .chip:nth-of-type(1){left:8px}.story-photo .chip:nth-of-type(2){right:8px}
+  .story-text{padding:0 6px}
+  .results-feature{grid-template-columns:1fr}
+  .results-strip,.community{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-24px;padding:0 24px 6px;gap:12px;scrollbar-width:none}
+  .results-strip .shot{flex:0 0 86%;scroll-snap-align:center}
+  .community .shot{flex:0 0 72%;scroll-snap-align:center}
+  .notif-wall{grid-template-columns:1fr}
+  .notif-wall>.shot{max-width:400px;margin:auto}
+  .swipe-hint{display:block;margin:-4px 0 10px;text-align:center;font-size:12px;color:var(--ink-3)}
+}
+@media(max-width:420px){.ba-legend{grid-template-columns:1fr}.stats b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.notifs li{opacity:1;transform:none}}
+
+/* ===== Revisão 14/12/2026 (2): antes e depois do Henrique, comparação com desejos, bônus 2, bilhete com cupom ===== */
+.story-ba{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.story-shot{position:relative;margin:0;border-radius:20px;overflow:hidden}
+.story-shot img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:20px}
+.story-shot.is-before img{object-position:center 30%;filter:saturate(.75)}
+.story-shot.is-after img{object-position:center 20%}
+.story-shot figcaption{position:absolute;left:8px;right:8px;bottom:8px;padding:8px 10px;border-radius:12px;background:#000b;font-size:12px;line-height:1.35;color:#f0fdfb}
+.story-shot figcaption b{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.story-shot.is-before figcaption b{color:#ff8a8a}
+.story-shot.is-after figcaption b{color:var(--accent)}
+.community{align-items:start}
+.community .shot img{aspect-ratio:17/25;object-fit:cover;object-position:top}
+.community .shot.is-dark{background:#0b0b0b}
+.community .shot.is-dark img{object-position:center}
+.ba-legend ul{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.5;color:var(--ink-2)}
+.ba-legend li+li{margin-top:4px}
+.ba-legend .is-us{border-color:var(--accent-2)}
+.ba-legend .is-us h3{color:var(--accent)}
+.ba-legend .is-you li::marker{content:"✕  ";color:#ff6b6b}
+.ba-legend .is-us li::marker{content:"✓  ";color:var(--accent)}
+.ticket-face h3.ticket-coupon{font-size:clamp(24px,4.4vw,40px);line-height:.98;letter-spacing:-.03em}
+.ticket-info .not-included{margin:0 0 18px;padding:10px 12px;border-radius:10px;border:1px solid #ffffff2e;color:#fff;font-size:14px}
+.bonus-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:900px;margin:auto}
+.bonus-grid .bonus-card{margin:0;text-align:left;padding:clamp(18px,2.4vw,26px)}
+.bonus-grid h3{margin:0;font-size:clamp(20px,2.2vw,26px);font-weight:400;letter-spacing:-.03em;line-height:1.2}
+.bonus-grid h3 span{color:var(--accent)}
+.bonus-grid p:not(.eyebrow){margin:10px 0 0;line-height:1.6}
+@media(max-width:640px){.bonus-grid{grid-template-columns:1fr}.ba-legend{grid-template-columns:1fr}}
+/* Revisão 14/12/2026 (3): valor dos bônus e bônus na âncora */
+.bonus-grid .bonus-card{display:flex;flex-direction:column}
+.bonus-grid p.bonus-value{margin-top:auto;padding-top:14px;border-top:1px solid #294b41;color:#fff;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.bonus-value del{color:#d4dfca;text-decoration:line-through 2px #ff4d4d}
+.bonus-value b{color:var(--accent);font-weight:700}
+.bonus-ref{display:block;margin-top:6px;color:var(--ink-2);font-size:12px;opacity:.8}
+.offer-breakdown .offer-subtotal dt,.offer-breakdown .offer-subtotal dd{color:#fff;font-weight:600}
+.offer-breakdown .offer-bonus dt,.offer-breakdown .offer-bonus dd{color:var(--accent)}
+.ticket-face .eyebrow{text-indent:0;letter-spacing:.24em;line-height:1.5}
+.ba-label.l{color:#062b1f}
+@media(max-width:820px){.story-shot figcaption{position:static;margin-top:6px;padding:0 2px;background:none;font-size:12px}.story-shot img{aspect-ratio:4/5}}
+</style>
+</head>
+<body>
+
+<main>
+<section class="hero" aria-labelledby="titulo">
+  <svg class="hero-grid" aria-hidden="true"></svg>
+  <div class="hero-copy">
+    <p class="eyebrow">Loja Pronta · Austrália</p>
+    <h1 id="titulo">Sua primeira loja Shopify que vende, <span>pronta em 3 dias.</span></h1>
+    <p class="hero-summary">Quer começar a vender online na Austrália? Minha equipe monta sua loja com produtos validados, conectada ao meu fornecedor exclusivo na China, com oferta pronta e checkout testado.</p>
+    <a class="flow-button" href="#oferta"><svg class="flow-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="flow-label">Quero minha loja pronta</span><span class="flow-circle" aria-hidden="true"></span><svg class="flow-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="hero-hook">
+      <span class="new">AUD 97</span>
+      <span class="tag">Pagamento único</span>
+    </div>
+  </div>
+  <div class="hero-visual sales" aria-label="Painel Shopify com A$ 1.426.054,76 em vendas e notificações de pedidos chegando">
+    <div class="stage">
+    <figure class="dash"><img src="assets/hero-dashboard.webp" width="603" height="800" alt="Painel Shopify: 13.598 pedidos e A$ 1.426.054,76 em vendas" fetchpriority="high"></figure>
+    <p class="dash-zoom" aria-hidden="true"><small>Vendas totais</small>A$1,426,054 <em>↗ 2.6K%</em></p>
+    <ul class="notifs" aria-hidden="true">
+      <li><img src="assets/notif-0.webp" width="572" height="118" alt=""></li>
+      <li><img src="assets/notif-1.webp" width="572" height="118" alt=""></li>
+      <li><img src="assets/notif-2.webp" width="572" height="118" alt=""></li>
+    </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="inclui" aria-labelledby="leva">
+  <div class="section-inner">
+    <header class="section-head"><h2 id="leva">O que vai na <span>sua loja</span></h2></header>
+    <div id="warp-root"></div>
+    <div class="pillars">
+      <article class="pillar"><h3>A loja Shopify montada</h3><span class="num" aria-hidden="true">01</span><p>Tema otimizado para celular, páginas institucionais e políticas configuradas.</p></article>
+      <article class="pillar"><h3>Catálogo inicial</h3><span class="num" aria-hidden="true">02</span><p>Até três produtos validados, selecionados pelo potencial de margem, com fotos, descrições e oferta pronta.</p></article>
+      <article class="pillar"><h3>Checkout testado</h3><span class="num" aria-hidden="true">03</span><p>A equipe testa o fluxo do pedido à entrega antes de passar a loja para você.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="como-funciona" aria-labelledby="programa">
+  <div class="section-inner">
+    <header class="section-head"><h2 id="programa">Da sua loja às <span>primeiras vendas</span></h2><p>Com o meu fornecedor na China cuidando de tudo, do pedido à entrega na casa do seu cliente.</p></header>
+    <ol class="timeline">
+      <li><span class="timeline-label">Pedido</span><div class="timeline-card"><h3>Comece agora</h3><p>Pague AUD 97 e siga para o formulário de montagem.</p></div></li>
+      <li><span class="timeline-label">Sua loja</span><div class="timeline-card"><h3>Conte como você quer sua loja</h3><p>Logo depois do pagamento, você preenche o formulário de montagem com seu nicho e suas preferências.</p></div></li>
+      <li><span class="timeline-label">Em 3 dias</span><div class="timeline-card"><h3>Você recebe uma loja que vende</h3><p>A equipe monta sua loja com produtos validados e o meu fornecedor chinês, testa o checkout e entrega pronta para vender.</p></div></li>
+      <li><span class="timeline-label">Anúncios</span><div class="timeline-card"><h3>Você começa a anunciar</h3><p>Com os dois anúncios do bônus, você liga o tráfego no Meta Ads.</p></div></li>
+      <li><span class="timeline-label">Vendas</span><div class="timeline-card"><h3>Suas primeiras vendas</h3><p>O pedido cai na loja e o meu fornecedor chinês separa, embala e envia direto para o seu cliente.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="quem-monta" aria-labelledby="quem">
+  <div class="story">
+    <div class="story-ba">
+      <figure class="story-shot is-before"><img src="assets/henrique-obra.webp" width="360" height="640" loading="lazy" alt="Henrique Rocha de capacete, trabalhando em obra em Sydney"><figcaption><b>Antes</b>Trabalhando em obra em Sydney</figcaption></figure>
+      <figure class="story-shot is-after"><img src="assets/henrique-helicoptero.webp" width="1080" height="1440" loading="lazy" alt="Henrique Rocha de terno, num helicóptero sobre São Paulo"><figcaption><b>Hoje</b>Empresário, com lojas vendendo em dólar</figcaption></figure>
+    </div>
+    <div class="story-text">
+      <p class="eyebrow">Quem monta sua loja</p>
+      <h2 id="quem">Henrique Rocha <span>e equipe</span></h2>
+      <p>Saí do Brasil e vivi mais de 10 anos na Austrália, em Sydney. Comecei do zero, trabalhando em obra. Lá construí minha família: sou casado com a Amanda e pai de 4 filhos.</p>
+      <p>Foi na Austrália que abri minhas lojas online e aprendi a vender em dólar. <strong>Desde 2023, faturei mais de 3 milhões de dólares em e-commerce.</strong></p>
+      <ul class="stats">
+        <li><b data-count="10" data-suffix="+">10+</b><span>anos na Austrália</span></li>
+        <li><b data-count="4">4</b><span>filhos</span></li>
+        <li><b data-count="3" data-prefix="US$ " data-suffix=" mi+">US$ 3 mi+</b><span>em vendas desde 2023</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="resultados" aria-labelledby="prints">
+  <div class="section-inner">
+    <header class="section-head"><h2 id="prints">Resultado de loja que <span>vende</span></h2><p>Prints reais de painéis Shopify. Toque em qualquer imagem para ampliar.</p></header>
+    <div class="results-feature">
+      <a class="shot" href="assets/shopify-painel-1.webp" target="_blank" rel="noopener"><span class="lens"><small>Vendas brutas · 30 dias</small>$352,184.42</span><img src="assets/painel-1-zoom.webp" width="1140" height="570" loading="lazy" alt="Painel Shopify: US$ 352.184,42 em vendas brutas em 30 dias"></a>
+      <a class="shot" href="assets/shopify-painel-2.webp" target="_blank" rel="noopener"><span class="lens"><small>Vendas brutas · 30 dias</small>$117,316.50</span><img src="assets/painel-2-zoom.webp" width="1140" height="570" loading="lazy" alt="Painel Shopify: US$ 117.316,50 em vendas brutas em 30 dias"></a>
+    </div>
+    <p class="swipe-hint">Deslize para ver mais →</p>
+    <div class="results-strip">
+      <a class="shot" href="assets/res-ano.webp" target="_blank" rel="noopener"><img src="assets/res-ano.webp" width="900" height="531" loading="lazy" alt="Vendas no ano: $1.426.055"></a>
+      <a class="shot" href="assets/res-30dias.webp" target="_blank" rel="noopener"><img src="assets/res-30dias.webp" width="900" height="517" loading="lazy" alt="Vendas em 30 dias: $343.495,40"></a>
+      <a class="shot" href="assets/res-mes-1.webp" target="_blank" rel="noopener"><img src="assets/res-mes-1.webp" width="638" height="310" loading="lazy" alt="Vendas no mês: $185.302,10"></a>
+      <a class="shot" href="assets/res-mes-2.webp" target="_blank" rel="noopener"><img src="assets/res-mes-2.webp" width="900" height="462" loading="lazy" alt="Vendas no mês: $140.879,30"></a>
+      <a class="shot" href="assets/res-dia-1.webp" target="_blank" rel="noopener"><img src="assets/res-dia-1.webp" width="900" height="497" loading="lazy" alt="Vendas em um dia: $8.153,69"></a>
+      <a class="shot" href="assets/res-dia-2.webp" target="_blank" rel="noopener"><img src="assets/res-dia-2.webp" width="900" height="462" loading="lazy" alt="Vendas em um dia: $6.427,85"></a>
+    </div>
+    <p class="results-title">Pedidos chegando</p>
+    <div class="notif-wall">
+      <a class="shot" href="assets/notif-sequencia.webp" target="_blank" rel="noopener"><img src="assets/notif-sequencia.webp" width="576" height="893" loading="lazy" alt="Sequência de notificações de pedidos Shopify"></a>
+      <div class="notif-col">
+        <a class="shot" href="assets/notif-ticket-alto.webp" target="_blank" rel="noopener"><img src="assets/notif-ticket-alto.webp" width="665" height="440" loading="lazy" alt="Notificação Shopify de pedido de $3.899,69"></a>
+        <a class="shot" href="assets/notif-5-itens.webp" target="_blank" rel="noopener"><img src="assets/notif-5-itens.webp" width="900" height="283" loading="lazy" alt="Notificação Shopify de pedido de 5 itens, $334,13"></a>
+        <a class="shot" href="assets/notif-pedido.webp" target="_blank" rel="noopener"><img src="assets/notif-pedido.webp" width="580" height="140" loading="lazy" alt="Notificação Shopify de pedido de $154,85"></a>
+      </div>
+    </div>
+    <p class="results-title">Vendas que caíram</p>
+    <p class="swipe-hint">Deslize para ver mais →</p>
+    <div class="community">
+      <a class="shot" href="assets/venda-primeira.webp" target="_blank" rel="noopener"><img src="assets/venda-primeira.webp" width="700" height="1130" loading="lazy" alt="Print de venda"></a>
+      <a class="shot" href="assets/venda-10k.webp" target="_blank" rel="noopener"><img src="assets/venda-10k.webp" width="602" height="1060" loading="lazy" alt="Print de A$ 10.887 em vendas"></a>
+      <a class="shot is-dark" href="assets/venda-100-recorte.webp" target="_blank" rel="noopener"><img src="assets/venda-100-recorte.webp" width="766" height="1084" loading="lazy" alt="Print de 100 vendas"></a>
+    </div>
+    <p class="section-note">Os resultados variam conforme produto, tráfego e operação.</p>
+  </div>
+</section>
+
+<section class="section" id="comparacao-sec" aria-labelledby="comparacao">
+  <div class="section-inner">
+    <header class="section-head"><h2 id="comparacao">Sua loja feita por você.<br><span>Sua loja feita por nós.</span></h2><p>Arraste o botão para comparar.</p></header>
+    <div class="ba" id="ba">
+      <div class="ba-layer ba-before"><img src="assets/comparacao-loja.webp" width="1536" height="1024" loading="lazy" alt="Loja feita por você, com menus densos e foto pequena"></div>
+      <div class="ba-layer ba-after"><img src="assets/comparacao-loja.webp" width="1536" height="1024" loading="lazy" alt="Loja montada pela equipe, com foto grande e botão de compra em destaque"></div>
+      <span class="ba-label l">Feita por nós</span><span class="ba-label r">Feita por você</span>
+      <span class="ba-handle" aria-hidden="true"></span>
+      <input type="range" min="0" max="100" value="50" aria-label="Comparar a loja feita por você com a loja feita pela equipe">
+    </div>
+    <div class="ba-legend">
+      <div class="is-us"><h3>Feita por nós: loja que vende</h3><ul><li>Loja configurada</li><li>Oferta em destaque</li><li>Fluxo de carrinho testado</li><li>Pensada e testada para vender mais</li><li>Imagens que vendem e se destacam do concorrente</li></ul></div>
+      <div class="is-you"><h3>Feita por você</h3><ul><li>Leva de 2 a 3 meses para construir</li><li>Não vende: o cliente clica, mas não compra</li><li>Design amador, que não passa confiança</li><li>Configuração mal feita, que perde venda</li></ul></div>
+    </div>
+    <p class="section-note">Comparação ilustrativa de layout. A loja é montada para o seu nicho.</p>
+  </div>
+</section>
+
+<section class="section offer" id="oferta" aria-labelledby="preco">
+  <h2 id="preco" class="section-head">Sua primeira loja <span>Shopify</span></h2>
+  <div class="tickets">
+    <article class="ticket">
+      <div class="ticket-art"><div class="ticket-face"><p class="eyebrow">Seu ticket para a loja que vende</p><h3 class="ticket-coupon">LOJA<br>PRONTA</h3><small>Pagamento único</small></div><div class="ticket-stub" aria-hidden="true"><span>SHOPIFY</span></div></div>
+      <div class="ticket-info">
+        <p class="offer-hook">Quanto custa montar uma loja profissional?</p>
+        <dl class="offer-breakdown" aria-label="Quanto custa cada etapa da loja">
+          <div><dt>Configuração da loja Shopify</dt><dd>AUD 150</dd></div>
+          <div><dt>Tema otimizado para celular</dt><dd>AUD 350</dd></div>
+          <div><dt>Seleção de produtos e catálogo inicial</dt><dd>AUD 350</dd></div>
+          <div><dt>Páginas e políticas da loja</dt><dd>AUD 200</dd></div>
+          <div><dt>Pagamentos e teste do checkout</dt><dd>AUD 150</dd></div>
+          <div><dt>Integrações essenciais</dt><dd>AUD 150</dd></div>
+          <div><dt>Textos de oferta e descrições</dt><dd>AUD 300</dd></div>
+          <div><dt>Identidade visual aplicada à loja</dt><dd>AUD 250</dd></div>
+          <div><dt>Orientação na entrega</dt><dd>AUD 100</dd></div>
+          <div class="offer-subtotal"><dt>Montagem da loja</dt><dd>AUD 2.000</dd></div>
+          <div class="offer-bonus"><dt>Bônus 1: dois anúncios UGC do produto principal</dt><dd>AUD 370</dd></div>
+          <div class="offer-bonus"><dt>Bônus 2: primeiro fluxo de e&#8209;mail marketing</dt><dd>AUD 2.300</dd></div>
+          <div class="offer-total"><dt>Total da loja + bônus</dt><dd><del aria-label="4.670 dólares australianos">AUD 4.670</del></dd></div>
+        </dl>
+        <div class="offer-flash">
+          <span class="flash-tag">LOJA + BÔNUS</span>
+          <p class="ticket-price">AUD 97</p>
+        </div>
+        <p>Sua loja personalizada e os 2 bônus por AUD 97, em pagamento único.</p>
+        <p class="not-included">Não inclui plano Shopify, domínio, anúncios e apps pagos.</p>
+        <a class="flow-button" id="checkout-link" href="https://buy.stripe.com/7sYeVc3Oif4mgGc27K6Zy0C">Quero minha loja personalizada agora</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="bonus-sec" aria-labelledby="bonus">
+  <div class="section-inner">
+    <header class="section-head"><p class="eyebrow">Bônus</p><h2 id="bonus">Sua loja já sai <span>pronta para vender</span></h2></header>
+    <div class="bonus-grid">
+      <article class="bonus-card"><p class="eyebrow">Bônus 1</p><h3>Seu produto principal já sai <span>com dois anúncios</span></h3><p>Você recebe dois vídeos editados para testar abordagens diferentes do seu produto principal no Meta Ads.</p><p class="bonus-value">Valor: <del>AUD 370</del> <b>Para você: AUD 0</b></p><small class="bonus-ref">Cerca de US$ 120 por anúncio UGC no mercado.</small></article>
+      <article class="bonus-card"><p class="eyebrow">Bônus 2</p><h3>Seu primeiro e&#8209;mail marketing <span>já sai pronto</span></h3><p>A equipe deixa configurado o seu primeiro fluxo de e&#8209;mail marketing, escrito e pronto para disparar.</p><p class="bonus-value">Valor: <del>AUD 2.300</del> <b>Para você: AUD 0</b></p><small class="bonus-ref">Pagamos US$ 1.500 por um fluxo assim com um terceiro.</small></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="duvidas" aria-labelledby="faq">
+  <div class="section-inner faq"><h2 id="faq">Perguntas frequentes</h2><div>
+    <details name="faq"><summary>Preciso saber mexer na Shopify?</summary><p>A equipe cuida da montagem. Depois do pagamento, você abre a loja em seu nome e preenche o formulário de montagem. A equipe solicita acesso de colaborador para montar a loja.</p></details>
+    <details name="faq"><summary>O que não está incluso?</summary><p>Plano da Shopify, domínio, anúncios e apps pagos não estão inclusos.</p></details>
+    <details name="faq"><summary>Em quanto tempo minha loja fica pronta?</summary><p>Até 3 dias após a confirmação do pagamento e o preenchimento do formulário de montagem.</p></details>
+    <details name="faq"><summary>A montagem inclui anúncios ou garantia de vendas?</summary><p>Você recebe dois anúncios editados do produto principal e o primeiro fluxo de e-mail marketing configurado. A gestão de campanhas e a operação da loja ficam por sua conta. As vendas dependem de produto, tráfego e operação.</p></details>
+    <details name="faq"><summary>Preciso comprar o curso para receber a loja?</summary><p>Não. A Loja Pronta custa AUD 97. O curso com acesso à comunidade na Arca é opcional e custa mais AUD 497.</p></details>
+  </div></div>
+</section>
+</main>
+<footer class="footer">
+  <div class="footer-grid">
+    <div><h2>Loja Pronta</h2><p>Henrique Rocha · Master Ecommerce Global</p></div>
+    <nav aria-label="Loja Pronta"><a href="#inclui">O que está incluído</a><a href="#resultados">Resultados</a><a href="#duvidas">Perguntas frequentes</a></nav>
+    <nav aria-label="Políticas"><h2>Políticas</h2><a href="https://masterecommerceglobal.com/politicas/termos/">Termos de uso do MEG</a><a href="https://masterecommerceglobal.com/politicas/privacidade/">Privacidade do MEG</a><a href="https://masterecommerceglobal.com/politicas/cookies/">Cookies do MEG</a><a href="https://masterecommerceglobal.com/politicas/ingressos/">Compra e reembolso de ingressos MEG</a><p class="footer-note">Prévia: condições de compra e reembolso específicas da Loja Pronta aguardam texto aprovado.</p></nav>
+  </div>
+</footer>
+<script>
+// Grade do hero que acende a célula sob o mouse (sem biblioteca)
+(()=>{const svg=document.querySelector('.hero-grid'),host=svg.parentElement,S=40;let c=0,r=0,on=null;
+const clear=()=>{on?.classList.remove('is-active');on=null};
+function build(){const b=svg.getBoundingClientRect(),nc=Math.ceil(b.width/S),nr=Math.ceil(b.height/S);if(nc===c&&nr===r)return;clear();c=nc;r=nr;const f=document.createDocumentFragment();
+for(let i=0;i<c*r;i++){const q=document.createElementNS('http://www.w3.org/2000/svg','rect');q.setAttribute('x',(i%c)*S);q.setAttribute('y',Math.floor(i/c)*S);q.setAttribute('width',S);q.setAttribute('height',S);f.appendChild(q)}svg.replaceChildren(f)}
+new ResizeObserver(build).observe(svg);
+host.addEventListener('pointermove',e=>{const b=svg.getBoundingClientRect(),x=Math.floor((e.clientX-b.left)/S),y=Math.floor((e.clientY-b.top)/S),n=x>=0&&x<c&&y>=0&&y<r?svg.children[y*c+x]:null;if(n===on)return;clear();on=n;on?.classList.add('is-active')});
+host.addEventListener('pointerleave',clear);build()})();
+// Antes e depois: arrastar o botão do meio
+(()=>{const ba=document.getElementById('ba'),r=ba.querySelector('input');const set=v=>ba.style.setProperty('--pos',v+'%');r.addEventListener('input',()=>set(r.value));set(r.value)})();
+// Números da história contam ao aparecer
+(()=>{const els=document.querySelectorAll('.stats b[data-count]');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,n=+el.dataset.count,p=el.dataset.prefix||'',s=el.dataset.suffix||'';let t0=null;
+const step=t=>{t0??=t;const k=Math.min(1,(t-t0)/1200);el.textContent=p+Math.round(n*k)+s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+els.forEach(el=>io.observe(el))})();
+</script>
+<script src="assets/carousel-meg.js" defer></script>
+
+<aside id="meg-pixel-choice" aria-label="Cookies de publicidade" hidden style="position:fixed;z-index:90;bottom:1rem;left:1rem;max-width:min(30rem,calc(100% - 2rem));padding:1rem;background:#fff;color:#18251d;border:1px solid #a6b6ac;border-radius:12px;box-shadow:0 4px 20px #0002">
+  <p>Podemos usar o pixel da Meta para medir o desempenho dos anúncios? <a href="https://masterecommerceglobal.com/politicas/cookies/">Política de cookies</a></p>
+  <button type="button" data-pixel-choice="accepted">Permitir</button>
+  <button type="button" data-pixel-choice="declined">Recusar</button>
+</aside>
+<script>
+(() => {
+  const pixelId = '1111355598055209';
+  const key = 'meg-loja-pronta-meta-consent';
+  const banner = document.getElementById('meg-pixel-choice');
+  let started = false;
+
+  function startPixel() {
+    if (started) return;
+    started = true;
+
+    if (!window.fbq) {
+      const queue = function () {
+        if (queue.callMethod) queue.callMethod.apply(queue, arguments);
+        else queue.queue.push(arguments);
+      };
+      window.fbq = window._fbq = queue;
+      queue.push = queue;
+      queue.loaded = true;
+      queue.version = '2.0';
+      queue.queue = [];
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+      document.head.appendChild(script);
+    }
+
+    window.fbq('init', pixelId);
+    window.fbq('trackSingle', pixelId, 'PageView');
+    window.fbq('trackSingle', pixelId, 'ViewContent', { content_name: 'Loja Pronta' });
+  }
+
+  let preference;
+  try { preference = localStorage.getItem(key); } catch {}
+  if (preference === 'accepted') startPixel();
+  else if (preference !== 'declined') banner.hidden = false;
+
+  banner.querySelectorAll('[data-pixel-choice]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const choice = button.dataset.pixelChoice;
+      try { localStorage.setItem(key, choice); } catch {}
+      banner.hidden = true;
+      if (choice === 'accepted') startPixel();
+    });
+  });
+})();
+</script>
+</body>
+</html>
