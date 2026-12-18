@@ -9,60 +9,63 @@
 @font-face{font-family:Manrope;src:url(../assets/manrope-light.ttf);font-weight:300 500;font-display:swap}
 @font-face{font-family:Manrope;src:url(../assets/manrope-bold.ttf);font-weight:600 900;font-display:swap}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 90% 690px at 75% 0,#074633,transparent),#050607;color:#fff;font:500 1.06rem/1.55 Manrope,Arial,sans-serif}main{width:min(1080px,90%);margin:auto;padding-bottom:56px}
-header,.row,.clock{display:flex;align-items:center;justify-content:space-between;gap:16px}header{padding:23px 0;border-bottom:1px solid #ffffff30;font-size:.9rem}em,small,.clock b,header span{color:#a6d96a;font-style:normal}small{font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}h1,h2,h3,p,figure{margin:0}h1,h2{font-size:clamp(2.12rem,4.3vw,3.85rem);line-height:1.09;letter-spacing:-.05em;margin:16px 0 20px}h2{font-size:clamp(1.9rem,3.4vw,2.9rem)}h3{font-size:1.32rem;line-height:1.25}p{color:#c9d1d8;margin:14px 0 20px}a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:3px solid #a6d96a;outline-offset:5px}.hero,.plan,.proof{display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:center;padding:52px 0}.hero figure{background:#e9eee7;border-radius:22px;overflow:hidden;transform:rotate(2deg);box-shadow:0 15px 65px #0006}img{display:block;width:100%;height:auto}.hero img{max-height:420px;object-fit:contain}.hero figcaption{background:#122f25;padding:14px 18px;font-size:.92rem}
-.cta{display:inline-block;text-align:center;border-radius:50px;background:#a6d96a;color:#082219;font-weight:800;padding:16px 25px;text-decoration:none;transition:background .2s}.cta:hover{background:#cfffa4}.skip{display:block;font-size:.92rem;margin:18px 0}.plan,.proof{border-top:1px solid #ffffff26;align-items:start;gap:4%}.item{padding:20px 0;border-bottom:1px solid #ffffff24}.item p{margin:8px 0 0}.price{padding:clamp(20px,3vw,36px);border-radius:24px;background:linear-gradient(145deg,#073d31,#101615 66%);border:1px solid #37604c;text-align:center}.price strong{display:block;font-size:clamp(3rem,5vw,4.4rem);letter-spacing:-.06em;line-height:1.15}.price .cta{width:100%}.clock{border-top:1px solid #ffffff30;margin:20px 0;padding-top:18px;text-align:left;font-size:.91rem}.clock b{font-size:1.8rem;font-variant-numeric:tabular-nums}.price p{font-size:.97rem}.price .skip{margin-bottom:0}.proof{grid-template-columns:1fr 2fr}.proof img{border-radius:15px}.proof figure{margin:18px 0}.proof figcaption,footer{font-size:.9rem;color:#c2c8d4;margin-top:10px}footer{border-top:1px solid #ffffff26;padding-top:24px;text-align:center}[hidden]{display:none!important}
-@media(max-width:740px){header{font-size:.78rem}.hero,.plan,.proof{grid-template-columns:1fr;gap:24px;padding:32px 0}.hero figure{transform:none}.hero img{max-height:320px}.hero .cta,footer .cta{width:100%}.hero .skip{text-align:center}.proof figure{max-width:450px;margin:14px auto}.proof>div:first-child figure{max-width:285px}.cta{padding:16px 12px;font-size:1rem}.price{padding:20px 15px}.clock{gap:10px}}
+header,.row,.clock{display:flex;align-items:center;justify-content:space-between;gap:16px}header{padding:23px 0;border-bottom:1px solid #ffffff30;font-size:.9rem}em,small,.clock b,header span{color:#a6d96a;font-style:normal}small{font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}h1,h2,h3,p,figure{margin:0}h1,h2{font-size:clamp(2.12rem,4.3vw,3.85rem);line-height:1.09;letter-spacing:-.05em;margin:16px 0 20px}h2{font-size:clamp(1.9rem,3.4vw,2.9rem)}h3{font-size:1.32rem;line-height:1.25}p{color:#c9d1d8;margin:14px 0 20px}a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:3px solid #a6d96a;outline-offset:5px}.plan{max-width:760px;margin:auto;padding:52px 0}.plan figure{max-width:440px;margin:28px auto 0;background:#e9eee7;border-radius:22px;overflow:hidden;box-shadow:0 15px 65px #0006}.plan figcaption{background:#122f25;padding:14px 18px;font-size:.92rem}.plan img{max-height:460px;object-fit:contain}.hero,.proof{display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:center;padding:52px 0}img{display:block;width:100%;height:auto}
+.cta{display:inline-block;text-align:center;border-radius:50px;background:#a6d96a;color:#082219;font-weight:800;padding:16px 25px;text-decoration:none;transition:background .2s}.cta:hover{background:#cfffa4}.skip{display:block;font-size:.92rem;margin:18px 0}.plan,.proof{border-top:1px solid #ffffff26}.proof{align-items:start;gap:4%}.item{padding:20px 0;border-bottom:1px solid #ffffff24}.item p{margin:8px 0 0}.price{padding:clamp(20px,3vw,36px);border-radius:24px;background:linear-gradient(145deg,#073d31,#101615 66%);border:1px solid #37604c;text-align:center}.price strong{display:block;font-size:clamp(3rem,5vw,4.4rem);letter-spacing:-.06em;line-height:1.15}.price .cta{width:100%}.clock{border-top:1px solid #ffffff30;margin:20px 0;padding-top:18px;text-align:left;font-size:.91rem}.clock b{font-size:1.8rem;font-variant-numeric:tabular-nums}.price p{font-size:.97rem}.price .skip{margin-bottom:0}.proof{grid-template-columns:1fr 2fr}.proof img{border-radius:15px}.proof figure{margin:18px 0}.proof figcaption,footer{font-size:.9rem;color:#c2c8d4;margin-top:10px}footer{border-top:1px solid #ffffff26;padding-top:24px;text-align:center}[hidden]{display:none!important}
+@media(max-width:740px){header{font-size:.78rem}.hero,.proof{grid-template-columns:1fr;gap:24px;padding:32px 0}.hero{padding:22px 0 32px;gap:8px}.plan{padding:32px 0}.plan img{max-height:320px}footer .cta{width:100%}header{padding:14px 0}.hero{padding:14px 0 28px}.hero>div:first-child{display:contents}.hero small{order:0}.hero h1{order:1;font-size:1.72rem;margin:0 0 4px}.hero>div:first-child p{order:3;margin:6px 0 0;font-size:.98rem}.hero .price{order:2;padding:16px 15px}.price h2{font-size:1.45rem;margin:6px 0 8px}.price p{margin:4px 0 6px;font-size:.9rem}.price strong{font-size:2.8rem}.clock{margin:8px 0 12px;padding-top:10px}.price .skip{margin:12px 0 0}.proof figure{max-width:450px;margin:14px auto}.proof>div:first-child figure{max-width:285px}.cta{padding:16px 12px;font-size:1rem}.price{padding:20px 15px}.clock{gap:10px}}
 </style>
 </head>
-<body><main>
+<body>
+<style>#meg-pixel-choice:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem .75rem;padding:.5rem .75rem;background:#fff;color:#18251d;font:13px/1.35 system-ui,sans-serif;text-align:center}#meg-pixel-choice p{margin:0;color:#18251d;font-size:13px}#meg-pixel-choice a{color:#006b4f;text-decoration:underline}#meg-pixel-choice button{font:600 13px system-ui,sans-serif;padding:.35rem .9rem;border:1px solid #18251d;border-radius:99px;background:#fff;color:#18251d;cursor:pointer}</style>
+<aside id="meg-pixel-choice" aria-label="Cookies de publicidade" hidden>
+  <p>Podemos usar o pixel da Meta para medir os anúncios? <a href="https://masterecommerceglobal.com/politicas/cookies/">Cookies</a></p>
+  <button type="button" data-pixel-choice="accepted">Permitir</button>
+  <button type="button" data-pixel-choice="declined">Recusar</button>
+</aside><main>
 <header><b>Loja Pronta · Austrália</b><span>✓ Pagamento confirmado</span></header>
 <section class="hero">
 <div><small>Parabéns pela sua iniciativa!</small>
 <h1>Você deu o primeiro passo. <em>Agora, vamos buscar os primeiros $10.000?</em></h1>
 <p>Sua Loja Pronta já está garantida. Enquanto a equipe cuida da montagem, você pode aprender a atrair clientes e descobrir o que faz uma visita virar um pedido.</p>
-<a class="cta" href="#plano">Eu quero o caminho dos A$10.000</a>
-<a class="skip" href="../montagem/">Ir direto ao formulário de montagem →</a></div>
-<figure><a href="../assets/hero-dashboard.webp" target="_blank" rel="noopener"><img src="../assets/hero-dashboard.webp" alt="Painel Shopify com 13.598 pedidos e A$1.426.054,76 em vendas"></a><figcaption>13.598 pedidos em uma das nossas lojas. Veja o painel completo ao tocar na imagem.</figcaption></figure>
+</div>
+<div class="price" id="oferta"><small>Plano + comunidade</small><h2>Os primeiros A$10k em 90 dias</h2>
+<p>De <s style="color:#ff7272;font-weight:700">A$2.500</s> por</p>
+<strong>A$497</strong><p>Pagamento único adicional. Sua Loja Pronta já está paga.</p>
+<div class="clock"><span>Oferta válida por tempo limitado.</span><b role="timer">10:00</b></div>
+<a class="cta" id="buy" href="https://buy.stripe.com/fZu28q2Keg8q2PmfYA6Zy0D">Eu quero o caminho dos $10 mil</a>
+<a class="skip" href="../montagem/">Seguir só com a loja, sem custo adicional</a>
+</div>
 </section>
 <section class="plan" id="plano">
 <div><small>Plano de 90 dias</small><h2>O anúncio teve cliques. <em>E agora?</em></h2>
 <p>Você abre a Shopify, vê gente entrando e nenhuma venda. Vale trocar o anúncio, mexer na oferta ou esperar? Mudar tudo ao mesmo tempo deixa você sem saber o que funcionou.</p>
 <div class="item"><h3>01 &nbsp; O plano</h3><p>A loja está pronta e bate a dúvida: por onde começar? Como montar a conta de anúncios? Onde anunciar sem queimar dinheiro? O plano resolve essas travas com você. E quando a primeira venda entrar, vem a vontade de mais: saber como escalar e ir atrás dos seus primeiros A$10.000.</p></div>
 <div class="item"><h3>02 &nbsp; A comunidade</h3><p>Você não precisa descobrir tudo sozinho. Compartilhe o que testou, converse com quem também vende online e troque experiências antes de gastar mais em anúncios.</p></div></div>
-<div class="price"><small>Plano + comunidade</small><h2>Os primeiros A$10k em 90 dias</h2>
-<p>Valor de referência do pacote <s style="color:#ff7272;font-weight:700">A$2.500</s></p>
-<strong>A$497</strong><p>Pagamento único adicional. Sua Loja Pronta já está paga.</p>
-<div class="clock" hidden><span>Tempo para abrir o checkout nesta página</span><b role="timer">10:00</b></div>
-<a class="cta" id="buy" href="https://buy.stripe.com/fZu28q2Keg8q2PmfYA6Zy0D">Eu quero o caminho dos A$10.000</a>
-<p id="end" hidden>O prazo para abrir o checkout nesta página terminou. Sua loja continua garantida.</p>
-<a class="skip" href="../montagem/">Seguir só com a loja, sem custo adicional</a>
-</div></section>
+<figure><a href="../assets/hero-dashboard.webp" target="_blank" rel="noopener"><img loading="lazy" src="../assets/hero-dashboard.webp" alt="Painel Shopify com 13.598 pedidos e A$1.426.054,76 em vendas"></a><figcaption>13.598 pedidos em uma das nossas lojas. Veja o painel completo ao tocar na imagem.</figcaption></figure>
+</section>
 <section class="proof"><div><small>Uma meta alcançada</small><h2>“Já ultrapassamos <em>os A$10.000,00</em> em vendas.”</h2>
 <figure><a href="../assets/venda-10k.webp" target="_blank" rel="noopener"><img loading="lazy" src="../assets/venda-10k.webp" alt="Mensagem com painel de 168 pedidos e A$10.887 em vendas"></a><figcaption>168 pedidos · A$10.887 em vendas</figcaption></figure></div>
 <div><small>Por dentro das nossas lojas</small><h2>Do primeiro pedido ao volume de vendas</h2>
 <figure><a href="../assets/shopify-painel-2.webp" target="_blank" rel="noopener"><img loading="lazy" src="../assets/painel-2-zoom.webp" alt="Painel da Shopify com $117.316,50 em vendas brutas"></a><figcaption>$117.316,50 em vendas brutas em 30 dias</figcaption></figure>
 <figure><a href="../assets/shopify-painel-1.webp" target="_blank" rel="noopener"><img loading="lazy" src="../assets/painel-1-zoom.webp" alt="Painel da Shopify com $352.184,42 em vendas brutas"></a><figcaption>$352.184,42 em vendas brutas em 30 dias</figcaption></figure>
 <p>Os prints mostram faturamento antes dos custos. Os $10.000 em 90 dias são uma meta. Os resultados variam conforme produto, investimento e execução. A verba de anúncios é separada.</p></div></section>
-<footer><a class="cta" href="#plano">Eu quero o caminho dos A$10.000</a><a class="skip" href="../montagem/">Preencher o formulário da minha loja</a></footer>
+<footer><a class="cta" href="#oferta">Eu quero o caminho dos $10 mil</a><a class="skip" href="../montagem/">Preencher o formulário da minha loja</a><a class="skip" href="../termos.html">Condições de compra e reembolso</a></footer>
 </main>
 <script>
 (()=>{
-const buy=document.querySelector('#buy'),clock=document.querySelector('.clock'),key='lp-97-janela-v1';
-let until;
+const out=document.querySelector('.clock b'),key='lp-97-janela-v1',ciclo=600000;
+let base=Date.now()+ciclo;
 try{
- until=Number(localStorage.getItem(key));
- if(!until){until=Date.now()+600000;localStorage.setItem(key,String(until))}
-}catch{return}
+ base=Number(localStorage.getItem(key))||base;
+ localStorage.setItem(key,String(base))
+}catch{}
 function tick(){
- const left=Math.max(0,Math.ceil((until-Date.now())/1000));
- clock.hidden=!left;
- clock.querySelector('b').textContent=[Math.floor(left/60),left%60].map(n=>String(n).padStart(2,'0')).join(':');
- if(!left){buy.hidden=true;buy.removeAttribute('href');document.querySelector('#end').hidden=false;document.querySelectorAll('a[href="#plano"]').forEach(a=>a.hidden=true);clearInterval(loop)}
- return left
+ const resto=((base-Date.now())%ciclo+ciclo)%ciclo;
+ const left=Math.ceil(resto/1000)||600;
+ out.textContent=[Math.floor(left/60),left%60].map(n=>String(n).padStart(2,'0')).join(':')
 }
-const loop=setInterval(tick,1000);tick();
-buy.addEventListener('click',e=>{if(!tick())e.preventDefault()});
+setInterval(tick,500);tick();
 window.addEventListener('pageshow',tick);
 })();
 </script>
+<script src="../assets/pixel.js" data-view="Plano 90 dias" data-purchase="loja"></script>
 </body></html>
