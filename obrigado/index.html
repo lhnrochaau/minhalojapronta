@@ -28,12 +28,9 @@ header,.row,.clock{display:flex;align-items:center;justify-content:space-between
 <h1>Agora que você deu o primeiro passo, <em>você precisa de um plano para faturar os seus primeiros A$10 mil em 90 dias.</em></h1>
 <p>Sua Loja Pronta já está garantida. Enquanto a equipe cuida da montagem, você pode aprender a atrair clientes e descobrir o que faz uma visita virar um pedido.</p>
 </div>
-<div class="price" id="oferta"><small>Plano + comunidade</small><h2>Os primeiros A$10 mil em 90 dias</h2>
-<p>De <s style="color:#ff7272;font-weight:700">A$2.500</s> por</p>
-<strong>A$497</strong><p>Pagamento único adicional. Sua Loja Pronta já está paga.</p>
-<div class="clock"><span>Oferta válida por tempo limitado.</span><b role="timer">10:00</b></div>
-<a class="cta" id="buy" href="https://buy.stripe.com/fZu28q2Keg8q2PmfYA6Zy0D">Eu quero o caminho dos A$10 mil</a>
-<a class="skip" href="../montagem/">Seguir só com a loja, sem custo adicional</a>
+<div class="price" id="oferta"><small>Próximo passo</small><h2>Monte a sua loja agora</h2>
+<p>Preencha o formulário da sua loja e a equipe fala com você pelo WhatsApp. O plano dos primeiros A$10 mil em 90 dias e a comunidade ainda não estão disponíveis. Avisaremos você quando abrirem.</p>
+<a class="cta" id="buy" href="../montagem/">Preencher o formulário da minha loja</a>
 </div>
 </section>
 <section class="proof"><div><small>Uma meta alcançada</small><h2>“Já ultrapassamos <em>os A$10 mil</em> em vendas.”</h2>
@@ -49,24 +46,7 @@ header,.row,.clock{display:flex;align-items:center;justify-content:space-between
 <div class="item"><h3>02 &nbsp; A comunidade</h3><p>Você não precisa descobrir tudo sozinho. Compartilhe o que testou, converse com quem também vende online e troque experiências antes de gastar mais em anúncios.</p></div></div>
 <figure><a href="../assets/hero-dashboard.webp" target="_blank" rel="noopener"><img loading="lazy" src="../assets/hero-dashboard.webp" alt="Painel Shopify com 13.598 pedidos e A$1.426.054,76 em vendas"></a><figcaption>13.598 pedidos em uma das nossas lojas. Veja o painel completo ao tocar na imagem.</figcaption></figure>
 </section>
-<footer><a class="cta" href="#oferta">Eu quero o caminho dos A$10 mil</a><a class="skip" href="../montagem/">Preencher o formulário da minha loja</a><a class="skip" href="../termos.html">Condições de compra e reembolso</a></footer>
+<footer><a class="cta" href="../montagem/">Preencher o formulário da minha loja</a><a class="skip" href="../termos.html">Condições de compra e reembolso</a></footer>
 </main>
-<script>
-(()=>{
-const out=document.querySelector('.clock b'),key='lp-97-janela-v1',ciclo=600000;
-let base=Date.now()+ciclo;
-try{
- base=Number(localStorage.getItem(key))||base;
- localStorage.setItem(key,String(base))
-}catch{}
-function tick(){
- const resto=((base-Date.now())%ciclo+ciclo)%ciclo;
- const left=Math.ceil(resto/1000)||600;
- out.textContent=[Math.floor(left/60),left%60].map(n=>String(n).padStart(2,'0')).join(':')
-}
-setInterval(tick,500);tick();
-window.addEventListener('pageshow',tick);
-})();
-</script>
 <script src="../assets/pixel.js" data-stage="obrigado"></script>
 </body></html>
