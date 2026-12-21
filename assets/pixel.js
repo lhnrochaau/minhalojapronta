@@ -37,8 +37,7 @@
     }, true);
   }
   if (stage === 'obrigado') {
-    // Quem chega aqui veio do Stripe depois de pagar A$97. Purchase uma vez por navegador.
-    once('purchase-loja', () => track('Purchase', { content_name: 'Loja Pronta', content_type: 'product', value: 97, currency: CUR, num_items: 1 }, { eventID: 'purchase-loja-' + Date.now() }));
+    // Purchase NÃO dispara no navegador (22/12): esta página abre sem pagamento. Purchase só virá do servidor (CAPI + webhook do Stripe).
     track('ViewContent', { content_name: 'Plano 90 dias (upsell)', content_type: 'product', value: 497, currency: CUR });
     document.addEventListener('click', (e) => {
       const a = e.target.closest && e.target.closest('a[href*="buy.stripe.com"]');
@@ -46,7 +45,7 @@
     }, true);
   }
   if (stage === 'curso') {
-    once('purchase-curso', () => track('Purchase', { content_name: 'Plano 90 dias + Comunidade', content_type: 'product', value: 497, currency: CUR, num_items: 1 }, { eventID: 'purchase-curso-' + Date.now() }));
+    // Purchase NÃO dispara no navegador: só virá do servidor (CAPI + webhook do Stripe).
   }
   if (stage === 'montagem') {
     track('ViewContent', { content_name: 'Formulário de montagem' });
