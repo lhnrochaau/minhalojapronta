@@ -7,7 +7,7 @@ if (checkoutLink && paymentUrl.startsWith('https://')) {
   document.querySelector('#checkout-status').hidden = true;
 }
 
-const shopifyAffiliateUrl = '';
+const shopifyAffiliateUrl = 'https://shopify.pxf.io/6kjOAK';
 const affiliateLink = document.querySelector('#shopify-affiliate-link');
 if (affiliateLink && shopifyAffiliateUrl.startsWith('https://')) {
   affiliateLink.href = shopifyAffiliateUrl;
@@ -16,15 +16,34 @@ if (affiliateLink && shopifyAffiliateUrl.startsWith('https://')) {
 }
 
 const briefing = document.querySelector('#briefing');
-if (briefing) briefing.addEventListener('submit', (event) => {
+// Google Form "Loja Pronta - Formulário de montagem", que grava na planilha lida pela equipe.
+const formUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSe3CjYiw9ACuq92XniD3iI4EFOnEWSSVi0ZxDFifO2QvC9yQQ/formResponse';
+const formFields = {
+  'Nome': 'entry.22443056',
+  'E-mail usado na Shopify': 'entry.37639825',
+  'WhatsApp': 'entry.1435093378',
+  'Endereço da loja Shopify': 'entry.1740289734',
+  'País': 'entry.1560966861',
+  'Nicho': 'entry.309577351',
+  'Produto': 'entry.1659526795',
+  'Nome da loja': 'entry.1035438882',
+  'Preferências': 'entry.732283164',
+  'Observações': 'entry.140186496',
+};
+if (briefing) briefing.addEventListener('submit', async (event) => {
   event.preventDefault();
-  const answers = Array.from(new FormData(event.currentTarget), ([label, value]) => `${label}: ${value || 'Em aberto'}`);
-  const file = new Blob(['Formulário de montagem da Loja Pronta\n\n', answers.join('\n')], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(file);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'formulario-loja-pronta.txt';
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  document.querySelector('#briefing-status').textContent = 'Suas respostas foram baixadas neste aparelho. Elas ainda não são enviadas automaticamente: mande o arquivo para a equipe.';
+  const status = document.querySelector('#briefing-status');
+  const body = new URLSearchParams();
+  for (const [label, value] of new FormData(event.currentTarget)) {
+    if (formFields[label]) body.append(formFields[label], value);
+  }
+  body.append('entry.1848600208', location.pathname);
+  status.textContent = 'Enviando...';
+  try {
+    // no-cors: o navegador só acusa falha de rede, não a resposta do Google.
+    await fetch(formUrl, { method: 'POST', mode: 'no-cors', body });
+    status.textContent = 'Respostas enviadas. Se a equipe não falar com você em 1 dia útil, chame o suporte no WhatsApp.';
+  } catch (error) {
+    status.textContent = 'Não foi possível enviar. Confira a internet e tente de novo.';
+  }
 });
