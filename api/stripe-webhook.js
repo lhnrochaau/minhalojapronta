@@ -57,6 +57,8 @@ export function buildPurchaseEvent(event, links) {
       value: s.amount_total / 100,
       currency: String(s.currency).toUpperCase(),
       content_name: s.payment_link === links[0] ? 'Loja Pronta' : 'Plano 90 dias + Comunidade',
+      content_category: 'loja-pronta',
+      content_ids: [s.payment_link === links[0] ? 'loja-pronta-97' : 'plano-90-dias-497'],
       content_type: 'product',
       num_items: 1,
     },
