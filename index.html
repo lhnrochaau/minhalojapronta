@@ -639,52 +639,6 @@ els.forEach(el=>io.observe(el))})();
   <button type="button" data-pixel-choice="accepted">Permitir</button>
   <button type="button" data-pixel-choice="declined">Recusar</button>
 </aside>
-<script>
-(() => {
-  const pixelId = '1111355598055209';
-  const key = 'meg-loja-pronta-meta-consent';
-  const banner = document.getElementById('meg-pixel-choice');
-  let started = false;
-
-  function startPixel() {
-    if (started) return;
-    started = true;
-
-    if (!window.fbq) {
-      const queue = function () {
-        if (queue.callMethod) queue.callMethod.apply(queue, arguments);
-        else queue.queue.push(arguments);
-      };
-      window.fbq = window._fbq = queue;
-      queue.push = queue;
-      queue.loaded = true;
-      queue.version = '2.0';
-      queue.queue = [];
-      const script = document.createElement('script');
-      script.async = true;
-      script.src = 'https://connect.facebook.net/en_US/fbevents.js';
-      document.head.appendChild(script);
-    }
-
-    window.fbq('init', pixelId);
-    window.fbq('trackSingle', pixelId, 'PageView');
-    window.fbq('trackSingle', pixelId, 'ViewContent', { content_name: 'Loja Pronta' });
-  }
-
-  let preference;
-  try { preference = localStorage.getItem(key); } catch {}
-  if (preference === 'accepted') startPixel();
-  else if (preference !== 'declined') banner.hidden = false;
-
-  banner.querySelectorAll('[data-pixel-choice]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const choice = button.dataset.pixelChoice;
-      try { localStorage.setItem(key, choice); } catch {}
-      banner.hidden = true;
-      if (choice === 'accepted') startPixel();
-    });
-  });
-})();
-</script>
+<script src="assets/pixel.js" data-stage="landing"></script>
 </body>
 </html>
