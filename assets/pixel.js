@@ -56,6 +56,33 @@
     if (f) f.addEventListener('submit', () => once('montagem-enviada', () => track('CompleteRegistration', { content_name: 'Formulário de montagem', content_category: CAT, status: true })));
   }
 
+  // Leva o clique do anúncio (fbc) e o navegador (fbp) até o Stripe; o webhook devolve ao Meta no Purchase.
+  // Formato: v1-fbpHora-fbpNumero-fbcHora-fbclid (o Stripe só aceita letras, números, - e _, até 200).
+  const cookie = (n) => (document.cookie.match('(?:^|; )' + n + '=([^;]*)') || [])[1] || '';
+  const fbclid = new URLSearchParams(location.search).get('fbclid');
+  if (fbclid && !cookie('_fbc').endsWith('.' + fbclid)) {
+    const domain = location.hostname.endsWith('minhalojapronta.com') ? '; domain=.minhalojapronta.com' : '';
+    document.cookie = '_fbc=fb.1.' + Date.now() + '.' + fbclid + '; max-age=7776000; path=/; SameSite=Lax' + domain;
+  }
+  const clickRef = () => {
+    const p = cookie('_fbp').split('.'), c = cookie('_fbc').split('.');
+    const fbp = p.length === 4 ? p[2] + '-' + p[3] : '-';
+    const fbc = c.length >= 4 ? c[2] + '-' + c.slice(3).join('.') : '-';
+    const ok = (v) => /^[A-Za-z0-9_-]{1,200}$/.test(v);
+    // Se não couber, o clique do anúncio vale mais que o navegador.
+    return ['v1-' + fbp + '-' + fbc, 'v1---' + fbc, 'v1-' + fbp + '--'].find(ok) || '';
+  };
+  const tagCheckout = (e) => {
+    const a = e.target.closest && e.target.closest('a[href*="buy.stripe.com"]');
+    const ref = a && clickRef();
+    if (!ref) return;
+    const u = new URL(a.href);
+    u.searchParams.set('client_reference_id', ref);
+    a.href = u.toString();
+  };
+  document.addEventListener('click', tagCheckout, true);
+  document.addEventListener('auxclick', tagCheckout, true);
+
   // Banner: só registra a escolha, não liga nem desliga o rastreio.
   const banner = document.getElementById('meg-pixel-choice');
   if (banner) {

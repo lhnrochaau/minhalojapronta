@@ -42,7 +42,11 @@ if (briefing) briefing.addEventListener('submit', async (event) => {
   try {
     // no-cors: o navegador só acusa falha de rede, não a resposta do Google.
     await fetch(formUrl, { method: 'POST', mode: 'no-cors', body });
-    status.textContent = 'Respostas enviadas. Se a equipe não falar com você em 1 dia útil, chame o suporte no WhatsApp.';
+    status.textContent = '✓ Recebemos o seu formulário. A equipe vai falar com você pelo WhatsApp que você informou. Se não falar em 1 dia útil, chame o suporte no link abaixo.';
+    status.style.cssText = 'margin:14px 0;padding:16px;border-radius:12px;background:#a6d96a;color:#082219;font-weight:700';
+    const sent = briefing.querySelector('button[type=submit]');
+    sent.disabled = true;
+    sent.textContent = 'Formulário enviado';
   } catch (error) {
     status.textContent = 'Não foi possível enviar. Confira a internet e tente de novo.';
   }
