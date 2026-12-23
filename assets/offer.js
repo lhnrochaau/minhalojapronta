@@ -1,4 +1,4 @@
-const paymentUrl = 'https://buy.stripe.com/7sYeVc3Oif4mgGc27K6Zy0C';
+const paymentUrl = 'https://buy.stripe.com/7sYeVc3Oif4mgGc27K6Zy0C?prefilled_promo_code=DEZPRIMEIROS';
 const checkoutLink = document.querySelector('#checkout-link');
 
 if (checkoutLink && paymentUrl.startsWith('https://')) {
