@@ -38,6 +38,12 @@ if (briefing) briefing.addEventListener('submit', async (event) => {
     if (formFields[label]) body.append(formFields[label], value);
   }
   body.append('entry.1848600208', location.pathname);
+  // Origem da venda vai dentro de Observações, para aparecer na planilha do pedido.
+  let ad = '';
+  try { ad = JSON.parse(localStorage.getItem('lp-anuncio') || 'null')?.ad || ''; } catch {}
+  const seen = new FormData(event.currentTarget).get('Onde viu') || 'não respondeu';
+  const note = body.get(formFields['Observações']) || '';
+  body.set(formFields['Observações'], `${note}${note ? '\n' : ''}[origem] anúncio: ${ad || 'sem-anuncio'} | onde viu: ${seen}`);
   status.textContent = 'Enviando...';
   try {
     // no-cors: o navegador só acusa falha de rede, não a resposta do Google.
