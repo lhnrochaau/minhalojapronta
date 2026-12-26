@@ -33,11 +33,14 @@
   };
   const track = (ev, data, opts) => fbq('track', ev, Object.assign(base(), data), opts);
 
+  // Mesmo event_id que o servidor usa no InitiateCheckout com e-mail (loja-pronta-capi). Só quando há fbp ou fbc.
+  const icId = (prefix) => { const ref = clickRef(); return /v1----$/.test(ref) ? undefined : { eventID: prefix + ref }; };
+
   if (stage === 'landing') {
     track('ViewContent', { content_name: 'Loja Pronta', content_category: CAT, content_ids: ID97, content_type: 'product', value: 97, currency: CUR });
     document.addEventListener('click', (e) => {
       const a = e.target.closest && e.target.closest('a[href*="buy.stripe.com"]');
-      if (a) track('InitiateCheckout', { content_name: 'Loja Pronta', content_category: CAT, content_ids: ID97, value: 97, currency: CUR, num_items: 1 });
+      if (a) track('InitiateCheckout', { content_name: 'Loja Pronta', content_category: CAT, content_ids: ID97, value: 97, currency: CUR, num_items: 1 }, icId('ic97_'));
     }, true);
   }
   if (stage === 'obrigado') {
@@ -45,7 +48,7 @@
     track('ViewContent', { content_name: 'Plano 90 dias (upsell)', content_category: CAT, content_ids: ID497, content_type: 'product', value: 497, currency: CUR });
     document.addEventListener('click', (e) => {
       const a = e.target.closest && e.target.closest('a[href*="buy.stripe.com"]');
-      if (a) track('InitiateCheckout', { content_name: 'Plano 90 dias', content_category: CAT, content_ids: ID497, value: 497, currency: CUR, num_items: 1 });
+      if (a) track('InitiateCheckout', { content_name: 'Plano 90 dias', content_category: CAT, content_ids: ID497, value: 497, currency: CUR, num_items: 1 }, icId('ic497_'));
     }, true);
   }
   if (stage === 'curso') {
