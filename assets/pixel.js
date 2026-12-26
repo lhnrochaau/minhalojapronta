@@ -72,12 +72,15 @@
   const AD_KEY = 'lp-anuncio';
   const clean = (v) => String(v || '').replace(/[^A-Za-z0-9-]+/g, '-').slice(0, 40);
   const query = new URLSearchParams(location.search);
-  const fromUrl = clean(query.get('utm_content')) || (fbclid ? 'meta-sem-id' : '');
+  const utm = clean(query.get('utm_content'));
+  const fromUrl = utm || (fbclid ? 'meta-sem-id' : '');
   let ad = '';
   try {
-    if (fromUrl) localStorage.setItem(AD_KEY, JSON.stringify({ ad: fromUrl, t: Date.now() }));
-    const saved = JSON.parse(localStorage.getItem(AD_KEY) || 'null');
-    if (saved && Date.now() - saved.t < 7776000000) ad = clean(saved.ad);
+    const read = () => { const v = JSON.parse(localStorage.getItem(AD_KEY) || 'null'); return v && Date.now() - v.t < 7776000000 ? clean(v.ad) : ''; };
+    const old = read();
+    // Link sem código (ex.: bio do Instagram, que também traz fbclid) não apaga o anúncio já guardado.
+    if (utm || (fromUrl && (!old || old === 'meta-sem-id'))) localStorage.setItem(AD_KEY, JSON.stringify({ ad: fromUrl, t: Date.now() }));
+    ad = read();
   } catch {}
   ad = ad || fromUrl || 'sem-anuncio';
   const clickRef = () => {
